@@ -19,8 +19,7 @@ The CVF (colour vision friendly) palettes are made for everyone at once: their c
 
 Distance means perceived difference, measured with the CIEDE2000 formula (ΔE00).
 A palette is as good as its weakest pair: the quality of a palette is the smallest difference between any two of its colours, in whichever vision makes it smallest.
-The number ranks palettes; it does not promise that their colours can be told apart.
-Thresholds such as “about 1 is just noticeable” hold for large patches side by side, while colours seen apart, as small marks or from memory, need far larger differences.
+By the usual reading, a difference of about 1 is just noticeable side by side, 2 to 3 is where a match stops being acceptable, 10 is plain at a glance, and black and white are 100 apart.
 
 *A personal note: I am a deuteranope myself, and the colours of CVF16 that are 16 to 17 apart in deuteranope vision I could tell apart only with great difficulty, unless they stand side by side.*
 
