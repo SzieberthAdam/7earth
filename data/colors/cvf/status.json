@@ -1,0 +1,87 @@
+{
+ "02": {
+  "kind": "exact"
+ },
+ "03": {
+  "kind": "exact"
+ },
+ "04": {
+  "kind": "proven",
+  "optima": 40870,
+  "refined": true,
+  "updated": "2026-11-23"
+ },
+ "05": {
+  "kind": "proven",
+  "optima": 47508,
+  "refined": true,
+  "updated": "2026-11-23"
+ },
+ "06": {
+  "kind": "proving",
+  "optima": 42211,
+  "refined": false,
+  "progress": 0.057336854017351946,
+  "updated": "2026-11-23"
+ },
+ "07": {
+  "kind": "local",
+  "optima": 2690,
+  "refined": false,
+  "updated": "2026-11-23"
+ },
+ "08": {
+  "kind": "local",
+  "optima": 9947,
+  "refined": false,
+  "updated": "2026-11-23"
+ },
+ "09": {
+  "kind": "local",
+  "optima": 16991,
+  "refined": true,
+  "updated": "2026-11-23"
+ },
+ "10": {
+  "kind": "local",
+  "optima": 1248,
+  "refined": false,
+  "updated": "2026-11-21"
+ },
+ "11": {
+  "kind": "local",
+  "optima": 10473,
+  "refined": true,
+  "updated": "2026-11-23"
+ },
+ "12": {
+  "kind": "local",
+  "optima": 16976,
+  "refined": true,
+  "updated": "2026-11-24"
+ },
+ "13": {
+  "kind": "local",
+  "optima": 19016,
+  "refined": true,
+  "updated": "2026-11-24"
+ },
+ "14": {
+  "kind": "local",
+  "optima": 13058,
+  "refined": true,
+  "updated": "2026-11-24"
+ },
+ "15": {
+  "kind": "local",
+  "optima": 6786,
+  "refined": true,
+  "updated": "2026-11-24"
+ },
+ "16": {
+  "kind": "local",
+  "optima": 10414,
+  "refined": true,
+  "updated": "2026-11-24"
+ }
+}
