@@ -108,6 +108,7 @@ class Site:
         self.pages = pages
         self.papers = paper(self.palettes)  # kind -> (dark, light) page colours
         self.shadow = plate_shadow(self.palettes)
+        self.icon = self.shadow or "#C700EF"  # the site icon is a square of the nameplate's shadow colour
         for path, page in self._archive_pages().items():
             pages[path] = page
         self.cache.clear()
@@ -243,6 +244,8 @@ class Site:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="stylesheet" href="{self.static_url('css/site.css')}">
 <link rel="alternate" type="text/html" href="/legacy/{escape(path)}" title="Legacy text version">
 <script src="{self.static_url('js/grid.js')}" defer></script>
@@ -341,6 +344,7 @@ class Site:
 <HEAD>
 <META http-equiv="Content-Type" content="text/html;charset=UTF-8">
 <TITLE>{escape(title)}</TITLE>
+<LINK REL="shortcut icon" HREF="/favicon.ico">
 <STYLE type="text/css">
 a {{ color: {c["link"]}; text-decoration: none; }}
 a:hover {{ color: {c["h1"]}; }}

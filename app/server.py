@@ -10,7 +10,7 @@ import logging
 
 from aiohttp import web
 
-from .assets import STATIC, static_stamp, static_url
+from .assets import STATIC, favicon_ico, favicon_svg, static_stamp, static_url
 from .site import Site
 
 log = logging.getLogger("7earth")
@@ -59,6 +59,13 @@ async def legacy_light_page(request: web.Request) -> web.Response:
     return _page(request, request.match_info.get("path", ""), "legacy", "light")
 
 
+async def favicon(request: web.Request) -> web.Response:
+    color = _site(request).icon
+    if request.path.endswith(".svg"):
+        return web.Response(text=favicon_svg(color), content_type="image/svg+xml")
+    return web.Response(body=favicon_ico(color), content_type="image/x-icon")
+
+
 async def robots(request: web.Request) -> web.Response:
     return web.Response(text="User-agent: *\nDisallow:\n")
 
@@ -68,6 +75,8 @@ def create_app(content, data, dev: bool = False) -> web.Application:
     app[SITE] = Site(content, data, static_url)
     app[DEV] = dev
     app.router.add_get("/robots.txt", robots)
+    app.router.add_get("/favicon.svg", favicon)
+    app.router.add_get("/favicon.ico", favicon)
     app.router.add_static("/static/", STATIC)
     app.router.add_static("/files/", data / "colors")
     app.router.add_get("/legacy/light", legacy_light_page)

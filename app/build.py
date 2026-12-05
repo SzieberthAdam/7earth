@@ -12,6 +12,7 @@ Every page is written as an .html file; GitHub Pages serves /about from about.ht
     /legacy/light/        legacy/light/index.html    the light legacy issue
     /static/...           the CSS, JS and fonts
     /files/...            the palette files (data/colors)
+    favicon.svg, favicon.ico  the icon: a square of the middle colour of CVF03.01
     404.html, robots.txt, CNAME, .nojekyll
 """
 
@@ -21,7 +22,7 @@ import argparse
 import shutil
 from pathlib import Path
 
-from .assets import STATIC, static_url
+from .assets import STATIC, favicon_ico, favicon_svg, static_url
 from .site import Site
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -48,6 +49,8 @@ def build(out: Path, content: Path, data: Path, domain: str | None = None) -> in
     _write(out, "404.html", site.not_found("modern"))
     shutil.copytree(STATIC, out / "static")
     shutil.copytree(data / "colors", out / "files")
+    _write(out, "favicon.svg", favicon_svg(site.icon))
+    (out / "favicon.ico").write_bytes(favicon_ico(site.icon))
     _write(out, "robots.txt", "User-agent: *\nDisallow:\n")
     _write(out, ".nojekyll", "")  # serve the files as they are, without Jekyll
     if domain:
