@@ -45,6 +45,15 @@ With it, www.7earth.xyz works too, and GitHub redirects it to 7earth.xyz.
 
 Delete any other A, AAAA or CNAME records the registrar put on the root or on `www` (a parking page, for example).
 
+A name can have either a CNAME record or A/AAAA records, never both.
+If the registrar says it "cannot set CNAME Record and A Record together", one of two things is wrong:
+
+- the CNAME was entered for the root (`@`) instead of `www`: the root takes only the A and AAAA records;
+- `www` still has an A record of its own (often the parking page's): delete it, then add the CNAME.
+
+If the registrar still refuses, leave out the CNAME and give `www` the same four A records as the root.
+The site works without `www` at all; only www.7earth.xyz would not.
+
 ### 3. HTTPS
 
 Once the DNS records are in place, GitHub asks for a certificate by itself; this takes from a few minutes to a few hours.
