@@ -355,7 +355,9 @@ main.front { display: grid; grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 66em) {
   main.front { grid-template-columns: 64ch 31ch; column-gap: 3ch; }
   .lead .cols { columns: 2; column-gap: 2ch; column-rule: var(--hair) solid var(--rule); }
-  .lead .cols p { break-inside: avoid-column; }
+  /* Paragraphs may run on into the next column, so the two columns end level;
+     at least two lines of a paragraph stay on either side of the break. */
+  .lead .cols p { orphans: 2; widows: 2; }
   .rail {
     border-left: var(--hair) solid var(--rule);
     padding-left: calc(1.5ch - var(--hair));
