@@ -293,6 +293,12 @@ class Site:
                 break
         return out
 
+    @staticmethod
+    def _paragraphs(page: Page, most: int = 12) -> list:
+        """The paragraphs of an article, without its headings, tables and the like: the text a teaser runs on with,
+        as far as the rail has room (static/js/grid.js ends it at a sentence)."""
+        return [b for b in page.blocks if isinstance(b, Para)][:most]
+
     def _modern_front(self) -> str:
         fm = self.front.meta
         stories = self.stories()
@@ -323,6 +329,7 @@ class Site:
 <p class="kicker">{escape(pm.get("section", ""))}</p>
 <h3 class="x2"><a href="/{escape(p.path)}">{escape(p.title)}</a></h3>
 <p class="deck">{escape(pm.get("deck", ""))}</p>
+<div class="body">{modern.blocks(self._paragraphs(p))}</div>
 <p class="more"><a href="/{escape(p.path)}">Read →</a></p>
 </article>""")
             parts.append("</aside>")

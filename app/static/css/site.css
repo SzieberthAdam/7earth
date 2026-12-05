@@ -349,6 +349,8 @@ main.front { display: grid; grid-template-columns: minmax(0, 1fr); }
 .lead .more, .teaser .more { text-align: right; }
 .teaser { padding-top: var(--lh); background: linear-gradient(var(--rule), var(--rule)) 0 calc(var(--lh) / 2) / 100% var(--hair) no-repeat; }
 .teaser .deck { margin-bottom: 0; }
+/* The start of the article, shown only beside the lead story, where it fills the rail (static/js/grid.js). */
+.teaser .body { display: none; }
 .teaser .more { margin-bottom: var(--lh); }
 .below { grid-column: 1 / -1; }
 
@@ -364,6 +366,11 @@ main.front { display: grid; grid-template-columns: minmax(0, 1fr); }
     margin-left: -1.5ch;
   }
   .rail .teaser:first-child { padding-top: 0; background: none; }
+  /* The rail ends level with the lead story, or a line short: under each teaser the start of its article,
+     ended at a sentence by static/js/grid.js. Without the script the text is not shown. */
+  .fill-rail .teaser .body { display: block; overflow: hidden; margin-top: var(--lh); }
+  .teaser .body p { margin: 0; text-indent: 2ch; }
+  .teaser .body p:first-child { text-indent: 0; }
 }
 
 /* ---- footer --------------------------------------------------------------- */
