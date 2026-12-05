@@ -6,7 +6,7 @@ section = "Palettes"
 date = 2026-12-04
 rank = 1
 tags = ["Palettes", "Colour vision"]
-excerpt = 3
+excerpt = 4
 paper = "cvf"
 +++
 
@@ -19,7 +19,10 @@ The CVF (colour vision friendly) palettes are made for everyone at once: their c
 
 Distance means perceived difference, measured with the CIEDE2000 formula (ΔE00).
 A palette is as good as its weakest pair: the quality of a palette is the smallest difference between any two of its colours, in whichever vision makes it smallest.
-A difference of about 2 is just noticeable, 10 is clear, 30 is a world apart.
+The number ranks palettes; it does not promise that their colours can be told apart.
+Thresholds such as “about 1 is just noticeable” hold for large patches side by side, while colours seen apart, as small marks or from memory, need far larger differences.
+
+*A personal note: I am a deuteranope myself, and the colours of CVF16 that are 16 to 17 apart in deuteranope vision I could tell apart only with great difficulty, unless they stand side by side.*
 
 The palettes were first published in 2021.
 This is a new edition: every step was rebuilt, checked and documented again, and the search now runs on the graphics card.
