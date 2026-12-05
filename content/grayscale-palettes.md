@@ -12,7 +12,7 @@ paper = "grayscale"
 Which N shades of grey, black and white included, are the easiest to tell apart?
 The GRAYSCALE palettes answer this for N from 2 to 16, and they are the backbone of every [CVF palette](/cvf-palettes).
 
-The question is put exactly: choose N of the 256 greys of 8-bit sRGB, black and white among them, so that the smallest CIEDE2000 difference between any two is as large as possible.
+The question is put exactly: choose N of the 256 greys of 8-bit sRGB [1], black and white among them, so that the smallest CIEDE2000 difference [2–4] between any two is as large as possible.
 Ties go to the palette whose other differences are larger.
 
 ## The collection {#collection}
@@ -46,3 +46,16 @@ The palettes are made by [cvf-palettes](https://github.com/SzieberthAdam/cvf-pal
 
 Each palette comes as one hex code per line, a JASC-PAL palette, and a PNG strip with one pixel per grey.
 A text file lists every pair with its difference, the weakest first.
+
+## References
+
+1. IEC 61966-2-1:1999. *Multimedia systems and equipment – Colour measurement and management – Part 2-1: Colour management – Default RGB colour space – sRGB*.
+   Geneva: International Electrotechnical Commission.
+2. CIE (2001). *Improvement to industrial colour-difference evaluation* (CIE 142-2001).
+   Vienna: Commission Internationale de l’Éclairage.
+3. Luo, M. R., Cui, G., & Rigg, B. (2001). The development of the CIE 2000 colour-difference formula: CIEDE2000.
+   *Color Research & Application*, 26(5), 340–350.
+   <https://doi.org/10.1002/col.1049>
+4. Sharma, G., Wu, W., & Dalal, E. N. (2005). The CIEDE2000 color-difference formula: Implementation notes, supplementary test data, and mathematical observations.
+   *Color Research & Application*, 30(1), 21–30.
+   <https://doi.org/10.1002/col.20070>

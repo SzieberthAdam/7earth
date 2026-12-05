@@ -204,8 +204,13 @@ ol { list-style: none; counter-reset: ol; }
 ol > li { counter-increment: ol; padding-left: 4ch; text-indent: -4ch; }
 ol > li::before { content: counter(ol) ". "; display: inline-block; width: 4ch; text-indent: 0; color: var(--muted); }
 
-blockquote { padding-left: 3ch; position: relative; font-style: italic; }
-blockquote::before { content: "\2502"; position: absolute; left: 0; color: var(--muted); }
+/* The bar runs the whole height of the quote, its source included: a hairline in the middle of the first cell,
+   like the box-drawing bar that the legacy pages put on every line. */
+blockquote {
+  padding-left: 3ch;
+  font-style: italic;
+  background: linear-gradient(var(--muted), var(--muted)) calc(0.5ch - var(--hair) / 2) 0 / var(--hair) 100% no-repeat;
+}
 blockquote p { margin: 0; }
 blockquote footer { font-style: normal; color: var(--muted); text-align: right; }
 

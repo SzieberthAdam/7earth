@@ -262,8 +262,9 @@ def blocks(items: list, width: int = WIDTH) -> list[str]:
         elif isinstance(b, Quote):
             out.extend(font("muted", "  │ ") + f"<I>{ln}</I>" for ln in wrap(b.spans, width - 4))
             if b.cite:
+                # The bar runs down to the source line too, which stands at the right.
                 cite = "— " + render_spans(b.cite)
-                out.append(" " * (width - visible_len(cite)) + cite)
+                out.append(font("muted", "  │ ") + " " * max(0, width - 4 - visible_len(cite)) + cite)
         elif isinstance(b, Rule):
             out.append(font("muted", "─" * width))
         elif isinstance(b, Image):

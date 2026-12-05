@@ -11,15 +11,15 @@ paper = "cvf"
 +++
 
 > “Considering the enormous variations in color vision deficiencies, it is difficult to come up with a color scheme that accommodates all types of deficiencies.”
-> — Thomas G. Wolfmaier
+> — Thomas G. Wolfmaier, 1999 [1]
 
 A chart, a map or a board game needs a few colours that nobody can mix up.
-Most palettes are made for normal colour vision, and about one man in twelve does not have it.
+Most palettes are made for normal colour vision, and about one man in twelve of European descent does not have it [2].
 The CVF (colour vision friendly) palettes are made for everyone at once: their colours stay as far apart as possible for normal vision, for protanopia, deuteranopia and tritanopia, and for grayscale vision.
 
-Distance means perceived difference, measured with the CIEDE2000 formula (ΔE00).
+Distance means perceived difference, measured with the CIEDE2000 formula (ΔE00) [3–5].
 A palette is as good as its weakest pair: the quality of a palette is the smallest difference between any two of its colours, in whichever vision makes it smallest.
-By the usual reading, a difference of about 1 is just noticeable side by side, 2 to 3 is where a match stops being acceptable, 10 is plain at a glance, and black and white are 100 apart.
+By the usual reading, a difference of about 1 is just noticeable side by side, about 2 is where a match stops being acceptable [6], 10 is plain at a glance, and black and white are 100 apart.
 
 *A personal note: I am a deuteranope myself, and the colours of CVF16 that are 16 to 17 apart in deuteranope vision I could tell apart only with great difficulty, unless they stand side by side.*
 
@@ -53,8 +53,8 @@ A grayscale reader sees the best possible palette of its size, whatever colours 
 
 ### Then the colours
 
-Each grey level is shared by tens of thousands of sRGB colours, from 30,000 to 120,000 per level.
-Within its level, each colour is chosen so that the smallest difference over all pairs, in normal vision and in the three [simulated dichromacies](/cvd-simulation), is as large as possible.
+Each grey level is shared by tens of thousands of sRGB [7] colours, from 30,000 to 120,000 per level.
+Within its level, each colour is chosen so that the smallest difference over all pairs, in normal vision and in the three simulated dichromacies [8, 9], is as large as possible.
 The four visions count equally.
 
 The first colour is always pure black and the last always pure white.
@@ -76,12 +76,12 @@ For larger sizes the search cannot prove the optimum, and the share of the palet
 
 The best palette is not always the one you need, so each size offers alternatives.
 The candidates are all palettes within 90 % of the best, and from four colours on there are hundreds or thousands of them.
-Twelve are shown, chosen to be as different from each other as possible: the best comes first, and each next one is the candidate farthest from all those already chosen, measured by the mean difference of their colours in normal vision.
+Twelve are shown, chosen to be as different from each other as possible: the best comes first, and each next one is the candidate farthest from all those already chosen [10], measured by the mean difference of their colours in normal vision.
 So the twelve cover the whole range of good palettes, instead of twelve near copies of the best one.
 
 ## What changed since 2021
 
-- The simulation of tritanopia is new; the old model described a milder, anomalous condition.
+- The simulation of tritanopia is new [9]; the old model described a milder, anomalous condition.
   With the new model the tritan view is the weakest from five colours on, and most of the 2021 palettes are no longer the best of their size.
 - Simulated colours are no longer clipped to the screen's gamut or rounded to 8 bits before they are compared, because clipping moved them by up to 20 ΔE00.
 - The grey conversion is exact and takes two seconds instead of hours.
@@ -99,3 +99,33 @@ The repository holds the palette files, the documentation of every step and the 
 The palettes are in the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/): use them for anything, with no permission and no credit needed.
 A mention of the project is welcome all the same.
 The code of cvf-palettes is under the [MIT licence](https://github.com/SzieberthAdam/cvf-palettes/blob/main/LICENSE).
+
+## References
+
+1. Wolfmaier, T. G. (1999). Designing for the color-challenged: A challenge.
+   *internetworking*, 2(1). Internet Technical Group.
+2. Birch, J. (2012). Worldwide prevalence of red-green color deficiency.
+   *Journal of the Optical Society of America A*, 29(3), 313–320.
+   <https://doi.org/10.1364/JOSAA.29.000313>
+3. CIE (2001). *Improvement to industrial colour-difference evaluation* (CIE 142-2001).
+   Vienna: Commission Internationale de l’Éclairage.
+4. Luo, M. R., Cui, G., & Rigg, B. (2001). The development of the CIE 2000 colour-difference formula: CIEDE2000.
+   *Color Research & Application*, 26(5), 340–350.
+   <https://doi.org/10.1002/col.1049>
+5. Sharma, G., Wu, W., & Dalal, E. N. (2005). The CIEDE2000 color-difference formula: Implementation notes, supplementary test data, and mathematical observations.
+   *Color Research & Application*, 30(1), 21–30.
+   <https://doi.org/10.1002/col.20070>
+6. Paravina, R. D., Ghinea, R., Herrera, L. J., Della Bona, A., Igiel, C., Linninger, M., Sakai, M., Takahashi, H., Tashkandi, E., & Perez, M. M. (2015). Color difference thresholds in dentistry.
+   *Journal of Esthetic and Restorative Dentistry*, 27(S1), S1–S9.
+   <https://doi.org/10.1111/jerd.12149>
+7. IEC 61966-2-1:1999. *Multimedia systems and equipment – Colour measurement and management – Part 2-1: Colour management – Default RGB colour space – sRGB*.
+   Geneva: International Electrotechnical Commission.
+8. Machado, G. M., Oliveira, M. M., & Fernandes, L. A. F. (2009). A physiologically-based model for simulation of color vision deficiency.
+   *IEEE Transactions on Visualization and Computer Graphics*, 15(6), 1291–1298.
+   <https://doi.org/10.1109/TVCG.2009.113>
+9. Brettel, H., Viénot, F., & Mollon, J. D. (1997). Computerized simulation of color appearance for dichromats.
+   *Journal of the Optical Society of America A*, 14(10), 2647–2655.
+   <https://doi.org/10.1364/JOSAA.14.002647>
+10. Gonzalez, T. F. (1985). Clustering to minimize the maximum intercluster distance.
+    *Theoretical Computer Science*, 38, 293–306.
+    <https://doi.org/10.1016/0304-3975(85)90224-5>
