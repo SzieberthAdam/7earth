@@ -123,37 +123,56 @@ def grayscale_table(p: Palettes) -> list:
     return [Table([[span("N")], [span("Levels")], [span("ΔE00")], [span("Files")]], rows, ["r", "l", "r", "l"])]
 
 
+def _count(x: int, digits: int = 0) -> str:
+    """A number of palettes: in full up to a million, then as 2e67 (or 1.65e67 with digits=2)."""
+    if x < 1_000_000:
+        return f"{x:,}"
+    m, e = f"{x:.{digits}e}".split("e")
+    return f"{m}e{int(e)}"
+
+
 def status_label(st: dict | None) -> str:
-    """How far the search of a size has got, in a few words (see tools/import_cvdpal.py)."""
+    """How much of a size has been searched, against all its palettes, in a few characters (see tools/import_cvdpal.py).
+
+    all 116,137     every palette was evaluated, or an exhaustive search ruled them all out (exact, proven)
+    6 % of 4e19     an exhaustive search is running, with its share done so far
+    10,414 of 2e67  local search: the distinct local optima found, of all the palettes; * if the best had the fine check
+    """
     if not st:
         return ""
     kind = st["kind"]
-    if kind == "exact":
-        return "exact"
-    if kind == "proven":
-        return "proven"
+    space = _count(st["space"]) if "space" in st else "?"
+    if kind in ("exact", "proven"):
+        return f"all {space}"
     if kind == "proving":
-        return f"proof {st['progress']:.0%}".replace("%", " %")
-    return "checked" if st.get("refined") else "local"
-
-
-STATUS_TEXT = {
-    "exact": "Exact: every palette of this size was evaluated.",
-    "proven": "Proven: the exhaustive search is complete, no palette of this size is better than the best one shown.",
-    "proving": "Proof running: the exhaustive search has covered {progress} of the palettes so far; the best one shown is the best found.",
-    "checked": "Checked: found by local search, and the whole neighbourhood of the best palette was searched exhaustively.",
-    "local": "Local search: found by local search; the exhaustive check of the best palette's neighbourhood is still to come.",
-}
+        return f"{st['progress']:.0%} of {space}".replace("%", " %")
+    return f"{st.get('optima', 0):,} of {space}" + ("*" if st.get("refined") else "")
 
 
 def status_text(st: dict | None) -> str:
-    label = status_label(st)
-    if not label:
+    """The same at length, for the page of the size."""
+    if not st:
         return ""
-    key = "proving" if label.startswith("proof") else label
-    text = STATUS_TEXT[key].format(progress=label[6:])
-    if st.get("optima"):
-        text += f" {st['optima']:,} local optima saved."
+    kind = st["kind"]
+    n = st.get("space", 0)
+    space = _count(n, 2)
+    if kind == "exact":
+        text = ("Exact: there is only one palette of this size." if n == 1
+                else f"Exact: all {space} palettes of this size were evaluated.")
+    elif kind == "proven":
+        text = (f"Proven: an exhaustive search covered all {space} palettes of this size, "
+                "and none of them is better than the best one shown.")
+    elif kind == "proving":
+        share = f"{st['progress']:.1%}".replace("%", " %")
+        text = (f"Proof running: the exhaustive search has covered {share} of the {space} palettes "
+                "of this size so far; the best one shown is the best found.")
+    else:
+        text = (f"Local search: {st.get('optima', 0):,} distinct local optima were found among the {space} "
+                "possible palettes of this size. "
+                "That is a vanishing sample of the whole, so the best one shown is only the best found so far.")
+        text += (" The best palette also had the fine check: its neighbourhood was searched with all its colours "
+                 "moving at once, as far as the time limit allowed." if st.get("refined")
+                 else " The fine check of the best palette's neighbourhood is still to come.")
     if st.get("updated"):
         text += f" Last searched {st['updated']}."
     return text
@@ -167,11 +186,10 @@ def cvf_table(p: Palettes) -> list:
             [span(name, href=f"/cvf/{n:02d}")],
             swatches(pals[0].colors),
             _num(pals[0].quality),
-            [span(str(len(pals)), href=f"/cvf/{n:02d}")],
             [span(status_label(p.status.get(n)), "muted")],
         ])
-    return [Table([[span("Size")], [span("Best palette")], [span("ΔE00")], [span("Set")], [span("Search")]],
-                  rows, ["l", "l", "r", "r", "l"])]
+    return [Table([[span("Size")], [span("Best palette")], [span("ΔE00")], [span("Searched")]],
+                  rows, ["l", "l", "r", "r"])]
 
 
 def cvf_size(p: Palettes, n: int) -> list:

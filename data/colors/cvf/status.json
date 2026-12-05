@@ -1,87 +1,102 @@
 {
  "02": {
-  "kind": "exact"
+  "kind": "exact",
+  "space": 1
  },
  "03": {
-  "kind": "exact"
+  "kind": "exact",
+  "space": 116137
  },
  "04": {
   "kind": "proven",
   "optima": 40870,
   "refined": true,
-  "updated": "2026-11-23"
+  "updated": "2026-11-23",
+  "space": 8535361626
  },
  "05": {
   "kind": "proven",
   "optima": 47508,
   "refined": true,
-  "updated": "2026-11-23"
+  "updated": "2026-11-23",
+  "space": 610851706300206
  },
  "06": {
   "kind": "proving",
   "optima": 42211,
   "refined": false,
   "progress": 0.057336854017351946,
-  "updated": "2026-11-23"
+  "updated": "2026-11-23",
+  "space": 40236169029268018830
  },
  "07": {
   "kind": "local",
   "optima": 2690,
   "refined": false,
-  "updated": "2026-11-23"
+  "updated": "2026-11-23",
+  "space": 2552907003278987238996112
  },
  "08": {
   "kind": "local",
   "optima": 9947,
   "refined": false,
-  "updated": "2026-11-23"
+  "updated": "2026-11-23",
+  "space": 182460295995708748401067894600
  },
  "09": {
   "kind": "local",
   "optima": 16991,
   "refined": true,
-  "updated": "2026-11-23"
+  "updated": "2026-11-23",
+  "space": 10138977259614271806589439030564352
  },
  "10": {
   "kind": "local",
   "optima": 1248,
   "refined": false,
-  "updated": "2026-11-21"
+  "updated": "2026-11-21",
+  "space": 667457896155346789050188507099266517760
  },
  "11": {
   "kind": "local",
   "optima": 10473,
   "refined": true,
-  "updated": "2026-11-23"
+  "updated": "2026-11-23",
+  "space": 41237714535772492971799881005392365986437500
  },
  "12": {
   "kind": "local",
   "optima": 16976,
   "refined": true,
-  "updated": "2026-11-24"
+  "updated": "2026-11-24",
+  "space": 2305771982163850026681076540870368483276305203200
  },
  "13": {
   "kind": "local",
   "optima": 19016,
   "refined": true,
-  "updated": "2026-11-24"
+  "updated": "2026-11-24",
+  "space": 114144440125291791982585195834632941352882003407155200
  },
  "14": {
   "kind": "local",
   "optima": 13058,
   "refined": true,
-  "updated": "2026-11-24"
+  "updated": "2026-11-24",
+  "space": 6534316060216078282743100862037979084140092592251810611200
  },
  "15": {
   "kind": "local",
   "optima": 6786,
   "refined": true,
-  "updated": "2026-11-24"
+  "updated": "2026-11-24",
+  "space": 307495658312352145016894456657285955323275837556867084174622720
  },
  "16": {
   "kind": "local",
   "optima": 10414,
   "refined": true,
-  "updated": "2026-11-24"
+  "updated": "2026-11-24",
+  "space": 16504362800719762390944007620707652720712043338558099334965137600000
  }
 }

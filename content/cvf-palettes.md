@@ -31,9 +31,12 @@ This is a new edition: every step was rebuilt, checked and documented again, and
 ::: cvf-table
 
 Each size has a set of palettes, the best first.
-The last column tells how far the search of each size has got.
-*Exact* means that every palette was evaluated, *proven* that an exhaustive search found nothing better, and *proof* that such a search is running, with its share done so far.
-*Checked* and *local* palettes were found by local search; *checked* means that the whole neighbourhood of the best palette was also searched exhaustively.
+The last column tells how much of each size has been searched, against all of its palettes.
+A palette of N colours takes black, white and one colour from each of the N − 2 grey levels between them, so there are 116,137 palettes of three colours and about 2e67, a 2 followed by 67 zeros, of sixteen.
+*All* means that every palette was evaluated, or that an exhaustive search ruled out every one that could be better.
+*6 % of 4e19* means that such a search is running, with its share done so far.
+From seven colours on, the first number is how many distinct local optima the local search has found: each was reached from a start of its own, so they are a sample, and beside the whole a vanishing one.
+An asterisk marks the sizes whose best palette also had the fine check of its neighbourhood.
 
 Click a size for its set, with every palette shown as each vision sees it, and its files: hex codes, a JASC-PAL palette for GIMP, Aseprite and the like, a PNG strip with one pixel per colour, and a report of all the differences.
 The palettes of a size are named by their rank, from CVF16.01, the best of 16 colours, to CVF16.12.
@@ -63,11 +66,11 @@ Three colours leave one free level, and all of its colours are tried.
 Five colours already have about 6·10¹⁴ combinations.
 
 From four colours on, the search is a local search on the graphics card, restarted many times from random palettes and from small changes of the best palettes found so far.
-A palette improves by changing one colour at a time while that helps, then two at once, and the best ones finally get an exhaustive check of their whole neighbourhood, with all colours moving together.
+A palette improves by changing one colour at a time while that helps, then two at once, and the best ones finally get a fine check of their neighbourhood, with all colours moving together, as far as a time limit allows.
 The colour differences are computed with OpenCL on the GPU, about a thousand times faster than NumPy on one processor core, and 256 palettes descend together so that the card is kept busy.
 
 For three to five colours an exhaustive search proved the result: no palette of 4 colours is better than 35.45, and none of 5 is better than 31.11.
-For larger sizes the search cannot prove the optimum, it can only make it very likely.
+For larger sizes the search cannot prove the optimum, and the share of the palettes it can reach is too small to tell how far the best one found is from it.
 
 ### The set of each size
 
