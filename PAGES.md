@@ -1,35 +1,32 @@
-# A 7earth közzététele GitHub Pagesen
+# Publishing 7earth on GitHub Pages
 
-Az oldal statikus: a `python -m app.build` minden oldalt HTML-fájlként állít elő, ezeket a GitHub Pages szolgálja ki.
-Szerver nem fut, a domain 7earth.xyz.
+The site is static: `python -m app.build` makes every page as an HTML file, and GitHub Pages serves them.
+No server runs; the domain is 7earth.xyz.
 
-## Ami már be van állítva
+7earth is a project site: its Pages belong to the repository <https://github.com/SzieberthAdam/7earth>, not to the profile site of the account (that would be a repository named `SzieberthAdam.github.io`).
+The custom domain is set on this repository, so 7earth.xyz serves this repository's site and nothing else.
 
-- A repó: <https://github.com/SzieberthAdam/7earth> (nyilvános, mert az ingyenes csomagban a Pages csak nyilvános repóból működik).
-- A `.github/workflows/pages.yml` minden `main`-re küldött push után lefuttatja a teszteket, felépíti az oldalt, és közzéteszi.
-  Kézzel is indítható: Actions → Pages → Run workflow.
-- A repó Pages-beállítása: Source = GitHub Actions, Custom domain = 7earth.xyz.
-- A build a `CNAME` fájlt is megírja `7earth.xyz` tartalommal, és egy `.nojekyll` fájlt is, hogy a GitHub ne futtassa át Jekyllen.
+## What is already set up
 
-## Amit neked kell elvégezned
+- The repository is public, because on the free plan Pages works only from public repositories.
+- `.github/workflows/pages.yml` runs the tests, builds the site and publishes it after every push to `main`.
+  It can also be started by hand: Actions → Pages → Run workflow.
+- The repository's Pages settings (Settings → Pages): Source is GitHub Actions, Custom domain is 7earth.xyz.
+- The build also writes a `CNAME` file with `7earth.xyz` and a `.nojekyll` file, so GitHub does not run the files through Jekyll.
 
-### 1. A domain
+Until the domain points to GitHub, the site is not reachable: <https://szieberthadam.github.io/7earth/> already redirects to 7earth.xyz.
 
-A 7earth.xyz domaint egy regisztrátornál kell megvenni, ha még nincs meg.
+## What is left to do
 
-### 2. A domain igazolása a GitHub-fiókban (ajánlott)
+### 1. The domain
 
-Ez megakadályozza, hogy más is a domainedre állíthassa a saját Pages-oldalát.
+Register 7earth.xyz with a registrar, if it is not yours yet.
 
-1. GitHub → Settings (a profilé, nem a repóé) → Pages → Add a domain → `7earth.xyz`.
-2. A GitHub egy TXT rekordot ad meg, például `_github-pages-challenge-SzieberthAdam.7earth.xyz` névvel és egy kóddal.
-3. Ezt a TXT rekordot vedd fel a regisztrátor DNS-beállításaiban, majd kattints a Verify gombra.
+### 2. DNS records at the registrar
 
-### 3. DNS-rekordok a regisztrátornál
+The root of the domain (`7earth.xyz`, often written `@` at the registrar) needs these records:
 
-A domain gyökeréhez (`7earth.xyz`, a regisztrátornál gyakran `@`) ezek kellenek:
-
-| Típus | Név | Érték |
+| Type | Name | Value |
 |---|---|---|
 | A | @ | 185.199.108.153 |
 | A | @ | 185.199.109.153 |
@@ -41,27 +38,40 @@ A domain gyökeréhez (`7earth.xyz`, a regisztrátornál gyakran `@`) ezek kelle
 | AAAA | @ | 2606:50c0:8003::153 |
 | CNAME | www | szieberthadam.github.io. |
 
-A `www` rekorddal a www.7earth.xyz is működik, a GitHub automatikusan átirányítja a 7earth.xyz címre.
-Ha a regisztrátor alapból tett be más A, AAAA vagy CNAME rekordot a gyökérre vagy a www-re (parkoló oldal), azokat töröld.
+These are the addresses of the GitHub Pages servers, the same for every Pages site.
+The `www` record points to `szieberthadam.github.io` because that is the host name GitHub gives to all Pages sites of the account, project sites included.
+It does not turn 7earth into the profile site: GitHub picks the site by the domain, and 7earth.xyz is claimed by this repository.
+With it, www.7earth.xyz works too, and GitHub redirects it to 7earth.xyz.
 
-### 4. HTTPS
+Delete any other A, AAAA or CNAME records the registrar put on the root or on `www` (a parking page, for example).
 
-A DNS beállítása után a GitHub magától kér tanúsítványt; ez néhány perctől néhány óráig tart.
-Ha elkészült, a repó Settings → Pages oldalán kapcsold be az Enforce HTTPS beállítást.
-Ha a jelölőnégyzet szürke, a tanúsítvány még nincs kész: később nézz vissza.
+### 3. HTTPS
 
-### 5. Ellenőrzés
+Once the DNS records are in place, GitHub asks for a certificate by itself; this takes from a few minutes to a few hours.
+When it is ready, turn on Enforce HTTPS in the repository's Settings → Pages.
+If the checkbox is greyed out, the certificate is not ready yet.
+
+### 4. Check
 
 ```bash
 nslookup 7earth.xyz
 ```
 
-A válaszban a négy 185.199.x.153 címnek kell szerepelnie.
-Ezután a <https://7earth.xyz/> és a <https://7earth.xyz/legacy/> címnek is be kell töltődnie.
+The answer should list the four 185.199.x.153 addresses.
+Then both <https://7earth.xyz/> and <https://7earth.xyz/legacy/> should load.
 
-## Napi használat
+### Optional: verifying the domain
 
-Egy cikk megírása vagy a palettaadatok frissítése után:
+GitHub can also verify that the domain is yours, so that no one else can claim it for a Pages site of their own, for example while it is not attached to this repository.
+Domain verification is done at the account level, because domains are owned by an account, but it only proves ownership: it does not attach the domain to the profile site or change which repository serves it.
+
+1. Account settings → Pages → Add a domain → `7earth.xyz`.
+2. GitHub gives a TXT record, such as `_github-pages-challenge-SzieberthAdam.7earth.xyz` with a code.
+3. Add the TXT record at the registrar, then press Verify.
+
+## Everyday use
+
+After writing an article or updating the palette data:
 
 ```bash
 python tools/import_cvdpal.py
@@ -71,20 +81,20 @@ git commit -m "..."
 git push
 ```
 
-Az első sor csak akkor kell, ha a cvd-palette projekt adatai változtak.
-A push után egy-két perc, és az új változat kint van; az Actions fülön látszik, hogy sikerült-e.
+The first line is needed only when the data of the cvd-palette project has changed.
+A minute or two after the push the new version is online; the Actions tab shows whether it worked.
 
-Írás közben a helyi előnézet:
+For a local preview while writing:
 
 ```bash
 python -m app --dev --port 8137
 ```
 
-Ehhez kell az aiohttp (`pip install -r requirements.txt`), a buildhez és a GitHub Actionshöz nem.
+This needs aiohttp (`pip install -r requirements.txt`); the build and the GitHub workflow do not.
 
-## Amiben a statikus oldal más, mint a szerveres volt
+## How the static site differs from a server
 
-- A szöveges böngészők a szokásos címen a modern oldalt kapják, nem a legacy változatot, mert statikus tárhelyen nem lehet a böngésző szerint választani.
-  A modern HTML szöveges böngészőben is olvasható, és a főoldal bal felső sarkából elérhető a legacy változat.
-- A modern oldalak sötét vagy világos módja a böngészőben tárolódik (`localStorage`), sütit nem használunk.
-- A legacy oldalak világos változata külön címen van: `/legacy/light/…`.
+- Text browsers get the modern page at the ordinary address, not the legacy one, because a static host cannot choose by the browser.
+  The modern HTML reads well in text browsers too, and the legacy form is linked from the top left of the front page.
+- The dark or light mode of the modern pages is kept in the browser (`localStorage`); there are no cookies.
+- The light issue of the legacy pages has its own addresses: `/legacy/light/…`.
