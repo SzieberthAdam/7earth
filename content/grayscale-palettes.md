@@ -40,7 +40,7 @@ Up to 15 greys there is exactly one best palette, and the others have less than 
 For the CVF palettes this means that fixing their greys to the GRAYSCALE levels costs grayscale vision nothing, but it leaves the colours no freedom on the grey axis at all.
 Whether giving up a little grey difference would buy more for the other visions is an open question for a later edition.
 
-The palettes are made by [cvf-palettes](https://github.com/SzieberthAdam/cvf-palettes), like the CVF palettes.
+The palettes are made by [cvf-palettes](https://github.com/SzieberthAdam/cvf-palettes), like the CVF palettes, and they are in the public domain like them ([CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)).
 
 ## Files
 

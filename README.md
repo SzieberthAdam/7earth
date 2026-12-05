@@ -119,3 +119,11 @@ With `--dev` the pages are made again whenever a content, data or static file ch
 ```bash
 python -m unittest
 ```
+
+## Licence
+
+- The code (`app/`, `tools/`, `tests/`, the workflow): [MIT](LICENSE).
+- The articles in `content/`: [CC BY 4.0](content/LICENSE).
+- The palette files in `data/colors/`: [CC0 1.0](data/colors/LICENSE), public domain.
+- IBM Plex Mono in `app/static/fonts/`: [SIL Open Font License 1.1](app/static/fonts/ibmplexmono-OFL.txt).
+- Quotations in the articles belong to their authors.

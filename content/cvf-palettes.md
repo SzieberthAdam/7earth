@@ -88,3 +88,9 @@ The scores of 2021 and of today were measured with different models, so they are
 
 The palettes are made by the open-source project [cvf-palettes](https://github.com/SzieberthAdam/cvf-palettes), written in Python with NumPy and Pillow only, and an OpenCL kernel called through ctypes.
 The repository holds the palette files, the documentation of every step and the tests.
+
+## Licence
+
+The palettes are in the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/): use them for anything, with no permission and no credit needed.
+A mention of the project is welcome all the same.
+The code of cvf-palettes is under the [MIT licence](https://github.com/SzieberthAdam/cvf-palettes/blob/main/LICENSE).
