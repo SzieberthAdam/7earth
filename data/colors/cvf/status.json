@@ -22,11 +22,10 @@
   "space": 610851706300206
  },
  "06": {
-  "kind": "proving",
-  "optima": 42211,
+  "kind": "proven",
+  "optima": 667694,
   "refined": false,
-  "progress": 0.057336854017351946,
-  "updated": "2026-11-23",
+  "updated": "2026-12-09",
   "space": 40236169029268018830
  },
  "07": {
