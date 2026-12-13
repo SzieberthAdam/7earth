@@ -63,6 +63,22 @@ def spaces(project: Path, sizes: list[int]) -> dict[int, int]:
     return {n: math.prod(int(counts[g]) for g in grayscale.optimal_palette(n)[1:-1]) for n in sizes}
 
 
+def _optima(path: Path) -> tuple[int, bool]:
+    """How many optima a file holds, and whether the best had the fine check (refined) or came from the
+    exhaustive search.  The .npz (cvdpal.cvf.save_state) holds ``minimum`` and ``flags``, one bit per mark of
+    ("polished", "refined", "bruteforce"); the old JSON a list of optima with the marks as keys."""
+    if path.suffix == ".npz":
+        import numpy as np
+        with np.load(path, allow_pickle=False) as z:
+            mins, flags = z["minimum"], z["flags"]
+        if not len(mins):
+            return 0, False
+        return len(mins), bool(int(flags[int(mins.argmax())]) & 0b110)
+    optima = json.loads(path.read_text())["optima"]
+    best = max(optima, key=lambda o: o["minimum"])
+    return len(optima), bool(best.get("refined") or best.get("bruteforce"))
+
+
 def cvf_status(cdir: Path, space: dict[int, int] | None = None) -> dict:
     """For each size: how far the search has got.
 
@@ -78,16 +94,17 @@ def cvf_status(cdir: Path, space: dict[int, int] | None = None) -> dict:
         if not d.is_dir():
             continue
         n = int(d.name[3:])
-        opt = cdir / f"cvf{n:02d}.optima.json"
+        opt = cdir / f"cvf{n:02d}.optima.npz"
+        if not opt.exists():
+            opt = cdir / f"cvf{n:02d}.optima.json"  # the format before 2026-12-13
         bf = cdir / f"cvf{n:02d}.bruteforce.json"
         st: dict = {"kind": "local"}
         if n <= 3 or not opt.exists():
             st = {"kind": "exact"}
         else:
-            optima = json.loads(opt.read_text())["optima"]
-            best = max(optima, key=lambda o: o["minimum"])
-            st["optima"] = len(optima)
-            st["refined"] = bool(best.get("refined") or best.get("bruteforce"))
+            count, refined = _optima(opt)
+            st["optima"] = count
+            st["refined"] = refined
             if bf.exists():
                 b = json.loads(bf.read_text())
                 if b.get("complete"):
