@@ -43,41 +43,98 @@ The palettes of a size are named by their rank, from CVF16.01, the best of 16 co
 
 ## How a CVF palette is built
 
+### Seeing with other eyes
+
+How does a colour look to someone with protanopia?
+Vision scientists have published models that answer this: given a colour, they give the colour that a person with the deficiency sees.
+The CVF palettes use the model of Machado, Oliveira and Fernandes for protanopia and deuteranopia [8], and that of Brettel, Viénot and Mollon for tritanopia [9].
+The models are taken at full strength, the most severe form of each deficiency; the milder forms see more difference, not less.
+In grayscale vision every colour becomes the grey of the same lightness.
+
+So every colour of a palette has five versions, one for each vision, and every pair of colours has five differences.
+
 ### Grey first
 
 Grayscale vision is always the bottleneck.
-When colours turn grey, every colour collapses onto one axis, and with four or more colours the smallest grey difference is far below what any other vision can reach.
+Without colour, the only thing left to tell colours apart is how light or dark they are, and there are only so many steps between black and white.
+With four or more colours the smallest grey difference is far below what any other vision can reach.
 
 So the grey levels of a CVF palette of N colours are fixed first: they are the levels of the [GRAYSCALE palette](/grayscale-palettes) of N greys, the best N greys there are.
+For five colours these are 00, 43, 77, AF and FF in hex, at least 18.5 apart; for sixteen colours only 4.8.
 A grayscale reader sees the best possible palette of its size, whatever colours are chosen afterwards.
 
 ### Then the colours
 
-Each grey level is shared by tens of thousands of sRGB [7] colours, from 30,000 to 120,000 per level.
-Within its level, each colour is chosen so that the smallest difference over all pairs, in normal vision and in the three simulated dichromacies [8, 9], is as large as possible.
+Each grey level is shared by thousands of sRGB [7] colours of every hue, from deep blues to bright oranges: from about 9,000 to 124,000 per level.
+Within its level, each colour is chosen so that the smallest difference over all pairs, in normal vision and in the three simulated dichromacies, is as large as possible.
 The four visions count equally.
 
 The first colour is always pure black and the last always pure white.
 Ties are broken by the next weakest differences, so of two palettes with the same weakest pair the one with stronger second pairs wins.
+For example, whichever two colours of CVF05.01 you take, and whichever of the four visions you look with, they differ by at least 31.1.
 
-### The search
+### Why it is hard
 
-Three colours leave one free level, and all of its colours are tried.
-Five colours already have about 6·10¹⁴ combinations.
+Choosing one colour for each grey sounds simple, but the numbers explode.
+Three colours leave one free level, and all of its 116,137 colours are tried.
+Five colours leave three levels, with about 60,000, 116,000 and 88,000 colours: 6·10¹⁴ palettes.
+Sixteen colours have about 2·10⁶⁷, and checking them one by one would take longer than the age of the universe, even at billions a second.
 
-From four colours on, the search is a local search on the graphics card, restarted many times from random palettes and from small changes of the best palettes found so far.
-A palette improves by changing one colour at a time while that helps, then two at once, and the best ones finally get a fine check of their neighbourhood, with all colours moving together, as far as a time limit allows.
-The colour differences are computed with OpenCL on the GPU, about a thousand times faster than NumPy on one processor core, and 256 palettes descend together so that the card is kept busy.
+So two kinds of search are used: a fast one that finds very good palettes, and a slow one that proves which palette is the best.
 
-For three to five colours an exhaustive search proved the result: no palette of 4 colours is better than 35.45, and none of 5 is better than 31.11.
-For larger sizes the search cannot prove the optimum, and the share of the palettes it can reach is too small to tell how far the best one found is from it.
+### The fast search: climbing hills
+
+Imagine a landscape where every point is a palette and its height is its score.
+The search drops climbers at random points and lets each of them walk uphill until no step leads higher.
+
+- **One step** replaces one colour with the best colour of the same grey.
+  The graphics card checks every candidate colour of a level against the rest of the palette.
+- **A double step** replaces two colours at once, when no single change helps: it finds the way up when two colours block each other.
+- **A close look** checks, around the best palettes, many combinations of nearby colours in all levels at once, as far as a time limit allows.
+
+A climber stops on a hilltop, a palette that no small change improves.
+The landscape has many hilltops, so the search restarts again and again, half of the climbers at random and half near the best palettes found so far.
+Every hilltop is saved, and the next run carries on from them.
+
+The colour differences are computed with OpenCL on the GPU, about a thousand times faster than NumPy on one processor core, and 256 climbers move together so that the card is kept busy.
+This search cannot prove that no better palette exists elsewhere; on the larger sizes it keeps finding better ones with more time.
+
+### The slow search: checking everything
+
+For the smaller sizes every palette can be checked, with a trick that skips almost all of them without looking.
+Once a palette with a score of, say, 31 is known, any colour closer than that to black, to white or to a colour already chosen can be crossed out.
+Each colour chosen crosses out many colours of the other levels, and soon few are left.
+A palette that would beat the known one is never crossed out, so nothing better is missed.
+
+| Size | Palettes | Result |
+|---|---|---|
+| CVF03 | 116,137 | every one evaluated |
+| CVF04 | 8.5·10⁹ | proven in about a minute: none better than 35.45 |
+| CVF05 | 6.1·10¹⁴ | proven in 46 minutes: none better than 31.11 |
+| CVF06 | 4.0·10¹⁹ | proven: none better than 28.44 |
+
+From seven colours on, the fast search is the only practical one, and the best palettes there are the best found so far, not proven best.
+The share of the palettes it reaches is too small to tell how far they are from the optimum.
 
 ### The set of each size
 
-The best palette is not always the one you need, so each size offers alternatives.
+The best palette is not always the one you need: its blue may clash with your brand, or you may need a red.
+So each size offers alternatives.
 The candidates are all palettes within 90 % of the best, and from four colours on there are hundreds or thousands of them.
 Twelve are shown, chosen to be as different from each other as possible: the best comes first, and each next one is the candidate farthest from all those already chosen [10], measured by the mean difference of their colours in normal vision.
 So the twelve cover the whole range of good palettes, instead of twelve near copies of the best one.
+
+### What the numbers do not tell
+
+- **They are models.**
+  The simulations describe typical eyes; real people vary, and a mild deficiency sees more than the model.
+- **They assume a standard screen.**
+  The colours are exact sRGB values; an uncalibrated screen, a projector or a printer shifts them.
+- **Many colours are close for everyone.**
+  Sixteen colours cannot all be far apart: the best sixteen keep every pair only about 16.7 apart in colour vision, and their neighbouring greys only 4.8.
+  Use as few colours as the chart needs.
+- **Neighbours are the hardest pairs in grey.**
+  The colours of a palette go from black to white, so the colours next to each other in the palette are the closest ones for a grayscale reader.
 
 ## What changed since 2021
 
