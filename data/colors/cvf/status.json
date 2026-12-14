@@ -30,65 +30,65 @@
  },
  "07": {
   "kind": "local",
-  "optima": 2690,
+  "optima": 3156,
   "refined": false,
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "space": 2552907003278987238996112
  },
  "08": {
   "kind": "local",
-  "optima": 9947,
-  "refined": false,
-  "updated": "2026-12-13",
+  "optima": 11730,
+  "refined": true,
+  "updated": "2026-12-14",
   "space": 182460295995708748401067894600
  },
  "09": {
   "kind": "local",
-  "optima": 16991,
+  "optima": 22178,
   "refined": true,
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "space": 10138977259614271806589439030564352
  },
  "10": {
   "kind": "local",
-  "optima": 1248,
+  "optima": 13346,
   "refined": false,
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "space": 667457896155346789050188507099266517760
  },
  "11": {
   "kind": "local",
-  "optima": 10473,
+  "optima": 21747,
   "refined": true,
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "space": 41237714535772492971799881005392365986437500
  },
  "12": {
   "kind": "local",
-  "optima": 16976,
+  "optima": 26233,
   "refined": true,
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "space": 2305771982163850026681076540870368483276305203200
  },
  "13": {
   "kind": "local",
-  "optima": 24433,
+  "optima": 27419,
   "refined": true,
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "space": 114144440125291791982585195834632941352882003407155200
  },
  "14": {
   "kind": "local",
-  "optima": 18418,
-  "refined": true,
-  "updated": "2026-12-13",
+  "optima": 26303,
+  "refined": false,
+  "updated": "2026-12-14",
   "space": 6534316060216078282743100862037979084140092592251810611200
  },
  "15": {
   "kind": "local",
-  "optima": 11700,
+  "optima": 14020,
   "refined": true,
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "space": 307495658312352145016894456657285955323275837556867084174622720
  },
  "16": {
