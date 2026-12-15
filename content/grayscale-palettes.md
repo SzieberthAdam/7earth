@@ -4,7 +4,7 @@ short = "GRAYSCALE"
 deck = "For each count from 2 to 16, the grey levels that lie farthest apart, found by an exact method."
 section = "Palettes"
 date = 2026-12-04
-rank = 2
+rank = 3
 tags = ["Palettes", "Grey"]
 paper = "grayscale"
 +++

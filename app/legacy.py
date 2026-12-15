@@ -268,7 +268,8 @@ def blocks(items: list, width: int = WIDTH) -> list[str]:
         elif isinstance(b, Rule):
             out.append(font("muted", "─" * width))
         elif isinstance(b, Image):
-            out.append(f'<IMG SRC="{escape(b.src)}" ALT="[{escape(b.alt)}]">')
+            # A picture would break the block of text, so it is a link, which every browser can follow.
+            out.extend(wrap([Span(f"[Picture: {b.alt}]", frozenset(), b.src)], width))
         out.append("")
     while out and out[-1] == "":
         out.pop()

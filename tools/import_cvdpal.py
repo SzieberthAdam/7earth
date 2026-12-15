@@ -79,6 +79,12 @@ def _optima(path: Path) -> tuple[int, bool]:
     return len(optima), bool(best.get("refined") or best.get("bruteforce"))
 
 
+def _runs(path: Path) -> int:
+    """How many local searches (climbs) were counted for the size: from 2026-12-05 on, the earlier ones are not."""
+    from cvdpal import cvf  # on sys.path since spaces()
+    return cvf.load_counts(path).get("runs", 0)
+
+
 def cvf_status(cdir: Path, space: dict[int, int] | None = None) -> dict:
     """For each size: how far the search has got.
 
@@ -87,7 +93,8 @@ def cvf_status(cdir: Path, space: dict[int, int] | None = None) -> dict:
     proving     the exhaustive search is running; progress is the share of its tasks done
     local       local search only; refined tells whether the best palette had the fine check
 
-    optima is the number of distinct local optima saved, space the number of possible palettes of the size.
+    optima is the number of good palettes saved (local optima and their close variants), runs the local searches
+    counted, space the number of possible palettes of the size.
     """
     out = {}
     for d in sorted(cdir.glob("cvf??")):
@@ -105,6 +112,8 @@ def cvf_status(cdir: Path, space: dict[int, int] | None = None) -> dict:
             count, refined = _optima(opt)
             st["optima"] = count
             st["refined"] = refined
+            if runs := _runs(opt):
+                st["runs"] = runs
             if bf.exists():
                 b = json.loads(bf.read_text())
                 if b.get("complete"):

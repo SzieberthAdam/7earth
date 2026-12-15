@@ -6,7 +6,7 @@ nobyline = true
 +++
 
 7earth is where I publish the projects of mine that may interest readers beyond Hungary.
-For now these are my colour palettes, rebuilt in 2026 from the ground up, with a new description of the method behind them.
+For now these are my colour palettes, rebuilt in 2026 from the ground up, and m3pfix, which patches the firmware of a music player.
 
 Every page comes in two forms.
 The one you are reading is laid out on a character grid, like a terminal.

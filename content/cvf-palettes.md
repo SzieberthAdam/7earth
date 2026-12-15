@@ -34,8 +34,7 @@ Each size has a set of palettes, the best first.
 The last column tells how much of each size has been searched, against all of its palettes.
 A palette of N colours takes black, white and one colour from each of the N − 2 grey levels between them, so there are 116,137 palettes of three colours and about 2e67, a 2 followed by 67 zeros, of sixteen.
 *All* means that every palette was evaluated, or that an exhaustive search ruled out every one that could be better.
-*6 % of 4e19* means that such a search is running, with its share done so far.
-From seven colours on, the first number is how many distinct local optima the local search has found: each was reached from a start of its own, so they are a sample, and beside the whole a vanishing one.
+From seven colours on, the first number is how many good palettes the fast search has saved, each a hilltop or a close variant of one (see [below](#fast-search)): beside the whole a vanishing sample.
 An asterisk marks the sizes whose best palette also had the fine check of its neighbourhood.
 
 Click a size for its set, with every palette shown as each vision sees it, and its files: hex codes, a JASC-PAL palette for GIMP, Aseprite and the like, a PNG strip with one pixel per colour, and a report of all the differences.
@@ -82,7 +81,7 @@ Sixteen colours have about 2·10⁶⁷, and checking them one by one would take 
 
 So two kinds of search are used: a fast one that finds very good palettes, and a slow one that proves which palette is the best.
 
-### The fast search: climbing hills
+### The fast search: climbing hills {#fast-search}
 
 Imagine a landscape where every point is a palette and its height is its score.
 The search drops climbers at random points and lets each of them walk uphill until no step leads higher.

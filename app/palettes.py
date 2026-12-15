@@ -136,7 +136,7 @@ def status_label(st: dict | None) -> str:
 
     all 116,137     every palette was evaluated, or an exhaustive search ruled them all out (exact, proven)
     6 % of 4e19     an exhaustive search is running, with its share done so far
-    10,414 of 2e67  local search: the distinct local optima found, of all the palettes; * if the best had the fine check
+    10,414 of 2e67  local search: the good palettes saved, of all the palettes; * if the best had the fine check
     """
     if not st:
         return ""
@@ -167,8 +167,9 @@ def status_text(st: dict | None) -> str:
         text = (f"Proof running: the exhaustive search has covered {share} of the {space} palettes "
                 "of this size so far; the best one shown is the best found.")
     else:
-        text = (f"Local search: {st.get('optima', 0):,} distinct local optima were found among the {space} "
-                "possible palettes of this size. "
+        climbs = f"after at least {st['runs']:,} climbs, " if st.get("runs") else ""
+        text = (f"Local search: {climbs}{st.get('optima', 0):,} good palettes are saved of the {space} "
+                "possible ones of this size. "
                 "That is a vanishing sample of the whole, so the best one shown is only the best found so far.")
         text += (" The best palette also had the fine check: its neighbourhood was searched with all its colours "
                  "moving at once, as far as the time limit allowed." if st.get("refined")
